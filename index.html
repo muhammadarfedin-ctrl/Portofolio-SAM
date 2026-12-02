@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio Arfedin, siswa RPL SMK Krian 1 Sidoarjo. Belajar pemrograman dan pengembangan website.">
+    <meta name="theme-color" content="#050816">
+    <title>Arfedin | My Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SCROLL PROGRESS -->
+    <div id="scroll-progress"></div>
+
+    <!-- LOADING -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-icon">🚀</div>
+            <h2>ARFEDIN</h2>
+            <p>Welcome to My Portfolio</p>
+            <div class="loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- BACKGROUND: gelombang + bentuk melayang + partikel -->
+    <div class="background-waves" aria-hidden="true">
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+        <div class="wave wave-three"></div>
+        <div class="shape shape-ring"></div>
+        <div class="shape shape-square"></div>
+        <div class="shape shape-triangle"></div>
+        <div class="shape shape-plus">+</div>
+        <div class="shape shape-dots"></div>
+    </div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- CUSTOM CURSOR -->
+    <div id="cursor-ring" aria-hidden="true"></div>
+    <div id="custom-cursor" aria-hidden="true">🚀</div>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo">
+                <img src="https://www.smkkrian1.sch.id/images_thumbnail/1786147701.png"
+                     alt="SMK Krian 1 Logo" onerror="this.style.display='none'">
+                <span>SMK KRIAN 1 SIDOARJO</span>
+            </a>
+
+            <ul id="menu" class="menu">
+                <li><a href="#home" data-en="Home" data-id="Beranda">Home</a></li>
+                <li><a href="#tentang" data-en="About" data-id="Tentang">About</a></li>
+                <li><a href="#proyek" data-en="Projects" data-id="Proyek">Projects</a></li>
+                <li><a href="#skill" data-en="Skills" data-id="Keahlian">Skills</a></li>
+                <li><a href="#sertifikat" data-en="Certificates" data-id="Sertifikat">Certificates</a></li>
+                <li><a href="#kontak" data-en="Contact" data-id="Kontak">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button id="language-toggle" aria-label="Change language">ID</button>
+                <button id="theme-toggle" aria-label="Change theme">☀️</button>
+                <button id="menuBtn" class="menu-btn" aria-label="Open menu"
+                        aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+        <section id="home" class="hero">
+
+            <div class="hero-text">
+                <p class="hello" data-en="HELLO, I'M 👋" data-id="HALO, SAYA 👋">HELLO, I'M 👋</p>
+
+                <h1>ARFEDIN<span class="dot">.</span></h1>
+
+                <h2>
+                    <span data-en="I'm a" data-id="Saya seorang">I'm a</span>
+                    <span class="highlight" id="typing-text">Student</span>
+                </h2>
+
+                <p class="hero-desc"
+                   data-en="I am currently learning Software Engineering, programming, and website development using HTML, CSS, JavaScript, and Python."
+                   data-id="Saya sedang belajar Rekayasa Perangkat Lunak, pemrograman, dan pengembangan website menggunakan HTML, CSS, JavaScript, dan Python.">
+                    I am currently learning Software Engineering, programming, and website development using HTML, CSS, JavaScript, and Python.
+                </p>
+
+                <div class="buttons">
+                    <a href="#proyek" class="btn btn-primary" data-en="View Projects" data-id="Lihat Proyek">View Projects</a>
+                    <a href="#kontak" class="btn btn-outline" data-en="Contact Me" data-id="Hubungi Saya">Contact Me</a>
+                </div>
+
+                <div class="hero-social">
+                    <a class="social-icon ig" href="https://www.instagram.com/ferdi_samb025/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram @ferdi_samb025">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a class="social-icon tt" href="https://www.tiktok.com/@st0p_ngeyel" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok @st0p_ngeyel">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </a>
+                    <a class="social-icon wa" href="https://wa.me/6285755750417" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp 085755750417">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                    </a>
+                    <a class="social-icon li" href="#kontak" aria-label="LinkedIn" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="profile-glow"></div>
+
+                <!-- Cincin orbit berisi ikon teknologi -->
+                <div class="orbit" aria-hidden="true">
+                    <span class="orbit-item" style="--a:0deg"><span>HTML</span></span>
+                    <span class="orbit-item" style="--a:90deg"><span>CSS</span></span>
+                    <span class="orbit-item" style="--a:180deg"><span>JS</span></span>
+                    <span class="orbit-item" style="--a:270deg"><span>PY</span></span>
+                </div>
+
+                <div class="profile-border">
+                    <img src="WhatsApp Image 2026-11-30 at 11.33.45.jpeg" alt="Foto Arfedin" onerror="this.style.display='none'">
+                </div>
+
+                <div class="floating-badge badge-one" data-en="💻 Developer" data-id="💻 Pengembang">💻 Developer</div>
+                <div class="floating-badge badge-two" data-en="🚀 Student" data-id="🚀 Pelajar">🚀 Student</div>
+            </div>
+
+            <a href="#tentang" class="scroll-down" aria-label="Scroll down"><span></span></a>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section id="tentang" class="section">
+
+            <div class="title">
+                <p data-en="ABOUT ME" data-id="TENTANG SAYA">ABOUT ME</p>
+                <h2 data-en="My Profile" data-id="Profil Saya">My Profile</h2>
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <div class="icon">👨‍💻</div>
+                    <h3 data-en="About Me" data-id="Tentang Saya">About Me</h3>
+                    <p data-en="I am Arfedin, a student of class X RPL 4 who is interested in technology and programming."
+                       data-id="Saya Arfedin, siswa kelas X RPL 4 yang tertarik dengan teknologi dan pemrograman.">
+                        I am Arfedin, a student of class X RPL 4 who is interested in technology and programming.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🎯</div>
+                    <h3 data-en="My Goal" data-id="Tujuan Saya">My Goal</h3>
+                    <p data-en="To create a portfolio to showcase my learning progress and projects."
+                       data-id="Membuat portfolio untuk menampilkan perkembangan belajar dan proyek saya.">
+                        To create a portfolio to showcase my learning progress and projects.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">💡</div>
+                    <h3 data-en="My Interests" data-id="Minat Saya">My Interests</h3>
+                    <p data-en="I am interested in learning websites, Python, JavaScript, and new technologies."
+                       data-id="Saya tertarik mempelajari website, Python, JavaScript, dan teknologi baru.">
+                        I am interested in learning websites, Python, JavaScript, and new technologies.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="about-extra">
+
+                <!-- Jendela kode dekoratif -->
+                <div class="code-window" aria-hidden="true">
+                    <div class="code-bar">
+                        <i></i><i></i><i></i>
+                        <span>arfedin.js</span>
+                    </div>
+<pre><code><span class="k">const</span> <span class="v">arfedin</span> = {
+  <span class="p">name</span>: <span class="s">"Arfedin"</span>,
+  <span class="p">class</span>: <span class="s">"X RPL 4"</span>,
+  <span class="p">school</span>: <span class="s">"SMK Krian 1 Sidoarjo"</span>,
+  <span class="p">skills</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Python"</span>],
+  <span class="p">learning</span>: <span class="k">true</span>,
+  <span class="p">goal</span>: <span class="s">"Keep learning &amp; building"</span>
+};
+
+<span class="c">// let's build something great 🚀</span></code></pre>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <b data-count="6">6</b>
+                        <span data-en="Projects" data-id="Proyek">Projects</span>
+                    </div>
+                    <div class="stat">
+                        <b data-count="2">2</b>
+                        <span data-en="Certificates" data-id="Sertifikat">Certificates</span>
+                    </div>
+                    <div class="stat">
+                        <b data-count="4">4</b>
+                        <span data-en="Technologies" data-id="Teknologi">Technologies</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="proyek" class="section">
+
+            <div class="title">
+                <p data-en="MY WORK" data-id="KARYA SAYA">MY WORK</p>
+                <h2 data-en="My Projects" data-id="Proyek Saya">My Projects</h2>
+            </div>
+
+            <div class="cards project-grid">
+                <div class="card project">
+                    <div class="icon">🌐</div><h3 data-en="Portfolio Website" data-id="Website Portfolio">Portfolio Website</h3>
+                    <p data-en="My personal portfolio built with HTML, CSS, and JavaScript. It presents my profile, skills, school projects, and contact information." data-id="Website portofolio pribadi menggunakan HTML, CSS, dan JavaScript. Berisi profil, keahlian, proyek sekolah, dan informasi kontak.">Website portofolio pribadi menggunakan HTML, CSS, dan JavaScript. Berisi profil, keahlian, proyek sekolah, dan informasi kontak.</p>
+                    <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <button class="project-btn" data-project="portfolio" data-en="View Details" data-id="Lihat Detail">View Details</button>
+                </div>
+                <div class="card project">
+                    <div class="icon">🥤</div><h3 data-en="Coca-Cola Stock Program" data-id="Program Stok Coca-Cola">Coca-Cola Stock Program</h3>
+                    <p data-en="A beginner Python program to enter initial stock and price, sell drinks, validate stock and payment, and calculate revenue and change." data-id="Program Python pemula untuk menginput stok awal dan harga, menjual minuman, mengecek stok dan pembayaran, serta menghitung pendapatan dan kembalian.">Program Python pemula untuk menginput stok awal dan harga, menjual minuman, mengecek stok dan pembayaran, serta menghitung pendapatan dan kembalian.</p>
+                    <div class="tags"><span>Python</span><span>Input</span><span>Loop</span><span>If</span></div>
+                    <button class="project-btn" data-project="python" data-en="View Details" data-id="Lihat Detail">View Details</button>
+                </div>
+                <div class="card project">
+                    <div class="icon">🧮</div><h3 data-en="Python Calculator" data-id="Kalkulator Python">Python Calculator</h3>
+                    <p data-en="A command-line calculator that accepts two numbers and an operator, then performs arithmetic operations and handles division by zero." data-id="Kalkulator terminal yang menerima dua angka dan operator, menjalankan operasi matematika, serta menangani pembagian dengan nol.">Kalkulator terminal yang menerima dua angka dan operator, menjalankan operasi matematika, serta menangani pembagian dengan nol.</p>
+                    <div class="tags"><span>Python</span><span>Operators</span><span>Conditionals</span></div>
+                    <button class="project-btn" data-project="calculator" data-en="View Details" data-id="Lihat Detail">View Details</button>
+                </div>
+                <div class="card project">
+                    <div class="icon">🛒</div><h3 data-en="Mini Cashier Project" data-id="Project Kasir Mini">Mini Cashier Project</h3>
+                    <p data-en="A mini cashier concept for choosing products, entering quantities, calculating the bill, receiving payment, and displaying change." data-id="Konsep kasir mini untuk memilih barang, memasukkan jumlah, menghitung total, menerima pembayaran, dan menampilkan kembalian.">Konsep kasir mini untuk memilih barang, memasukkan jumlah, menghitung total, menerima pembayaran, dan menampilkan kembalian.</p>
+                    <div class="tags"><span>Python</span><span>Variables</span><span>Calculation</span></div>
+                    <button class="project-btn" data-project="cashier" data-en="View Details" data-id="Lihat Detail">View Details</button>
+                </div>
+                <div class="card project">
+                    <div class="icon">📚</div><h3 data-en="Mini Library System" data-id="Sistem Perpustakaan Mini">Mini Library System</h3>
+                    <p data-en="A Java OOP learning project using a Book class, constructors, private fields, and user input for book data and categories." data-id="Project belajar PBO Java menggunakan class Buku, constructor, atribut private, serta input data dan kategori buku.">Project belajar PBO Java menggunakan class Buku, constructor, atribut private, serta input data dan kategori buku.</p>
+                    <div class="tags"><span>Java</span><span>OOP</span><span>Class</span></div>
+                    <button class="project-btn" data-project="library" data-en="View Details" data-id="Lihat Detail">View Details</button>
+                </div>
+                <div class="card project">
+                    <div class="icon">🎰</div><h3 data-en="Smart Vending Machine" data-id="Smart Vending Machine">Smart Vending Machine</h3>
+                    <p data-en="A Python mini-project concept for displaying products, selecting an item and quantity, processing payment, and calculating change." data-id="Konsep mini-project Python untuk menampilkan produk, memilih barang dan jumlah, memproses pembayaran, serta menghitung kembalian.">Konsep mini-project Python untuk menampilkan produk, memilih barang dan jumlah, memproses pembayaran, serta menghitung kembalian.</p>
+                    <div class="tags"><span>Python</span><span>Loop</span><span>Condition</span></div>
+                    <button class="project-btn" data-project="vending" data-en="View Details" data-id="Lihat Detail">View Details</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skill" class="section">
+
+            <div class="title">
+                <p data-en="MY ABILITIES" data-id="KEAHLIAN SAYA">MY ABILITIES</p>
+                <h2 data-en="My Skills" data-id="Keahlian Saya">My Skills</h2>
+            </div>
+
+            <div class="skill-list">
+
+                <div class="skill" style="--level:90%; --c1:#f97316; --c2:#fbbf24">
+                    <div class="skill-head"><span>🌐 HTML</span><b data-count="90" data-suffix="%">90%</b></div>
+                    <div class="bar"><span></span></div>
+                </div>
+
+                <div class="skill" style="--level:80%; --c1:#2563eb; --c2:#22d3ee">
+                    <div class="skill-head"><span>🎨 CSS</span><b data-count="80" data-suffix="%">80%</b></div>
+                    <div class="bar"><span></span></div>
+                </div>
+
+                <div class="skill" style="--level:65%; --c1:#eab308; --c2:#fde047">
+                    <div class="skill-head"><span>⚡ JavaScript</span><b data-count="65" data-suffix="%">65%</b></div>
+                    <div class="bar"><span></span></div>
+                </div>
+
+                <div class="skill" style="--level:70%; --c1:#16a34a; --c2:#38bdf8">
+                    <div class="skill-head"><span>🐍 Python</span><b data-count="70" data-suffix="%">70%</b></div>
+                    <div class="bar"><span></span></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CERTIFICATES -->
+        <section id="sertifikat" class="section">
+
+            <div class="title">
+                <p data-en="MY ACHIEVEMENTS" data-id="PENCAPAIAN SAYA">MY ACHIEVEMENTS</p>
+                <h2 data-en="My Certificates" data-id="Sertifikat Saya">My Certificates</h2>
+            </div>
+
+            <div class="cards cert-grid">
+
+                <!-- Sertifikat 1: Introduction to HTML (Sololearn) -->
+                <div class="card certificate">
+                    <div class="cert-preview img-preview" data-cert="html">
+                        <div class="cert-badge-top">JPG • Sololearn</div>
+                        <img src="sertifikat/html.jpg" alt="Sertifikat Introduction to HTML - Sololearn">
+                    </div>
+                    <h3 data-en="Introduction to HTML" data-id="Introduction to HTML">Introduction to HTML</h3>
+                    <p class="cert-meta"
+                       data-en="Issued by Sololearn • ID: CC-OBWJB07H • 28 Nov 2026"
+                       data-id="Diterbitkan oleh Sololearn • ID: CC-OBWJB07H • 28 Nov 2026">
+                        Issued by Sololearn • ID: CC-OBWJB07H • 28 Nov 2026
+                    </p>
+                    <div class="cert-actions">
+                        <button type="button" class="btn btn-primary cert-view-btn"
+                                data-cert="html"
+                                data-en="Preview Certificate" data-id="Lihat Sertifikat">
+                            Preview Certificate
+                        </button>
+                        <a href="sertifikat/html.jpg" target="_blank" rel="noopener noreferrer"
+                           class="btn btn-outline"
+                           data-en="Open Image" data-id="Buka Gambar">
+                            Open Image
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 2: Introduction to CSS (Sololearn) -->
+                <div class="card certificate">
+                    <div class="cert-preview img-preview" data-cert="css">
+                        <div class="cert-badge-top">PNG • Sololearn</div>
+                        <img src="sertifikat/css.png" alt="Sertifikat Introduction to CSS - Sololearn">
+                    </div>
+                    <h3 data-en="Introduction to CSS" data-id="Introduction to CSS">Introduction to CSS</h3>
+                    <p class="cert-meta"
+                       data-en="Issued by Sololearn • ID: CC-ADEPULJ2 • 30 Nov 2026"
+                       data-id="Diterbitkan oleh Sololearn • ID: CC-ADEPULJ2 • 30 Nov 2026">
+                        Issued by Sololearn • ID: CC-ADEPULJ2 • 30 Nov 2026
+                    </p>
+                    <div class="cert-actions">
+                        <button type="button" class="btn btn-primary cert-view-btn"
+                                data-cert="css"
+                                data-en="Preview Certificate" data-id="Lihat Sertifikat">
+                            Preview Certificate
+                        </button>
+                        <a href="sertifikat/css.png" target="_blank" rel="noopener noreferrer"
+                           class="btn btn-outline"
+                           data-en="Open Image" data-id="Buka Gambar">
+                            Open Image
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="kontak" class="section">
+
+            <div class="title">
+                <p data-en="GET IN TOUCH" data-id="HUBUNGI SAYA">GET IN TOUCH</p>
+                <h2 data-en="Contact Me" data-id="Hubungi Saya">Contact Me</h2>
+            </div>
+
+            <div class="cards contact-cards">
+
+                <!-- Email -->
+                <div class="card contact-card app-email">
+                    <div class="app-icon-box">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <h3>Email</h3>
+                    <p>muhammadarfedin@gmail.com</p>
+                    <a class="btn btn-app" href="mailto:muhammadarfedin@gmail.com"
+                       data-en="Send Email" data-id="Kirim Email">Send Email</a>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="card contact-card app-whatsapp">
+                    <div class="app-icon-box">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p>085755750417</p>
+                    <a class="btn btn-app" href="https://wa.me/6285755750417" target="_blank" rel="noopener noreferrer"
+                       data-en="Chat WhatsApp" data-id="Chat WhatsApp">Chat WhatsApp</a>
+                </div>
+
+                <!-- Instagram -->
+                <div class="card contact-card app-instagram">
+                    <div class="app-icon-box">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>@ferdi_samb025</p>
+                    <a class="btn btn-app" href="https://www.instagram.com/ferdi_samb025/" target="_blank" rel="noopener noreferrer"
+                       data-en="Visit Instagram" data-id="Kunjungi Instagram">Visit Instagram</a>
+                </div>
+
+                <!-- TikTok -->
+                <div class="card contact-card app-tiktok">
+                    <div class="app-icon-box">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </div>
+                    <h3>TikTok</h3>
+                    <p>@st0p_ngeyel</p>
+                    <a class="btn btn-app" href="https://www.tiktok.com/@st0p_ngeyel" target="_blank" rel="noopener noreferrer"
+                       data-en="Visit TikTok" data-id="Kunjungi TikTok">Visit TikTok</a>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="card contact-card app-linkedin">
+                    <div class="app-icon-box">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p data-en="Muhammad Arfedin" data-id="Muhammad Arfedin">Muhammad Arfedin</p>
+                    <button type="button" class="btn btn-app" id="linkedin-info-btn"
+                            data-en="View LinkedIn Info" data-id="Lihat Info LinkedIn">View LinkedIn Info</button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>ARFEDIN 🚀</h2>
+
+        <p data-en="Thank you for visiting my portfolio!" data-id="Terima kasih sudah mengunjungi portfolio saya!">
+            Thank you for visiting my portfolio!
+        </p>
+
+        <div class="social-links">
+            <a class="footer-app email" href="mailto:muhammadarfedin@gmail.com">📧 Email</a>
+            <a class="footer-app whatsapp" href="https://wa.me/6285755750417" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            <a class="footer-app instagram" href="https://www.instagram.com/ferdi_samb025/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+            <a class="footer-app tiktok" href="https://www.tiktok.com/@st0p_ngeyel" target="_blank" rel="noopener noreferrer">🎵 TikTok</a>
+            <a class="footer-app linkedin" href="#kontak">💼 LinkedIn</a>
+        </div>
+
+        <hr>
+
+        <p class="copyright">© <span id="year">2026</span> Arfedin • My Portfolio</p>
+
+    </footer>
+
+    <!-- PROJECT MODAL -->
+    <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true"
+         aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal">
+            <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+            <div class="modal-icon" id="modal-icon"></div>
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+            <div class="tags" id="modal-tags"></div>
+            <h4 id="modal-features-title"></h4>
+            <ul id="modal-features"></ul>
+        </div>
+    </div>
+
+    <!-- CERTIFICATE PREVIEW MODAL -->
+    <div id="cert-modal" class="modal-overlay" role="dialog" aria-modal="true"
+         aria-labelledby="cert-modal-title" aria-hidden="true">
+        <div class="modal cert-modal-box">
+            <button id="cert-modal-close" class="modal-close" aria-label="Close">✕</button>
+            <h3 id="cert-modal-title"></h3>
+            <p id="cert-modal-meta" class="cert-modal-meta"></p>
+            <div id="cert-modal-viewer" class="cert-modal-viewer"></div>
+            <div class="cert-modal-footer">
+                <a id="cert-modal-download" href="#" target="_blank" rel="noopener noreferrer"
+                   class="btn btn-primary" data-en="Open Full File" data-id="Buka File Penuh">Open Full File</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- LINKEDIN INFO MODAL -->
+    <div id="linkedin-modal" class="modal-overlay" role="dialog" aria-modal="true"
+         aria-labelledby="li-modal-title" aria-hidden="true">
+        <div class="modal li-modal-box">
+            <button id="li-modal-close" class="modal-close" aria-label="Close">✕</button>
+            <div class="li-modal-header">
+                <svg viewBox="0 0 24 24" width="42" height="42" fill="#0A66C2" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <h3 id="li-modal-title">LinkedIn Profile</h3>
+            </div>
+            <p id="li-modal-desc"
+               data-en="Muhammad Arfedin Kaafi Izudin Haq — Software Engineering Student (X RPL 4) at SMK Krian 1 Sidoarjo."
+               data-id="Muhammad Arfedin Kaafi Izudin Haq — Siswa Rekayasa Perangkat Lunak (X RPL 4) di SMK Krian 1 Sidoarjo.">
+                Muhammad Arfedin Kaafi Izudin Haq — Siswa Rekayasa Perangkat Lunak (X RPL 4) di SMK Krian 1 Sidoarjo.
+            </p>
+            <div class="li-modal-actions">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                   class="btn btn-linkedin-brand"
+                   data-en="Open LinkedIn" data-id="Buka LinkedIn">Open LinkedIn</a>
+                <button type="button" class="btn btn-outline" id="copy-contact-btn"
+                        data-en="Copy Name & Email" data-id="Salin Nama & Email">Copy Name &amp; Email</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" aria-label="Back to top">⬆️</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
